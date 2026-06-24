@@ -52,12 +52,36 @@ I din .env-fil styr du detta:
 
     Obs: Du måste köra docker compose down och docker compose up -d för att ändringen ska träda i kraft.
 
-Hantering av lokalt Git-repo och SSH
+# Hantering av lokalt Git-repo och SSH
 
     Säker nyckelhantering: Din SSH-nyckel (id_rsa) mappas in som skrivskyddad (:ro). Även om en skadlig kodsekvens skulle köras i containern kan den inte radera eller modifiera din privata nyckel på värddatorn.
 
     Skydd mot "Remote Deletion": Det bästa sättet att skydda ditt remote-repo från att raderas (t.ex. git push origin --delete main eller force push) är att sätta upp Branch Protection Rules på din lokala Git-server (t.ex. i GitLab/Gitea/GitHub). Du bör stänga av "Allow force push" och kräva pull requests för main/master. Docker i sig kan inte hindra Git-kommandon från att skickas, så det skyddet måste ligga på servern.
 
-GPU-support
+# GPU-support
+Genom deploy.resources.reservations i docker-compose.yml skickas ditt Nvidia-kort rakt in i containern. Inne i containern (och i Jupyter) kommer torch.cuda.is_available() att returnera True, redo för tyngre modeller.
+
+
+Steg 3: Öppna miljön i VS Code
+
+    Starta dina containrar som vanligt i terminalen:
+    Bash
+
+    docker compose up -d
+
+    Öppna projektmappen i VS Code (File -> Open Folder...).
+
+    Längst ner i vänstra hörnet på VS Code ser du nu en grön/blå liten knapp (eller en pop-up i nedre högra hörnet som säger "Folder contains a Dev Container configuration...").
+
+    Klicka på den lilla knappen i hörnet och välj "Reopen in Container".
+
+VS Code kommer nu att starta en lokal server inuti din Docker-container. Första gången tar det ett litet ögonblick eftersom VS Code installerar Python- och Jupyter-tilläggen inuti containern.
+Hur du kör källkod och anteckningsböcker nu
+
+    Terminalen: Om du öppnar en ny terminal i VS Code (Ctrl+Shift+   ) kommer du nu *inte* vara på din lokala dator. Du är direkt inuti containern som root, redo att skriva claude` eller köra Python-skript.
+
+    Jupyter Notebooks (.ipynb): Du behöver inte längre gå via webbläsaren (på port 8888). Du kan öppna en .ipynb-fil direkt i VS Code. Högst upp till höger i notebook-fönstret klickar du på "Select Kernel" -> "Python Environments..." och väljer din Conda-miljö (dev_env). Nu kan du köra dina celler interaktivt med full GPU-support direkt i VS Code-fönstret!
+
+När du är klar klickar du bara på den gröna/blå knappen i hörnet igen och väljer "Reopen Folder Locally" för att gå ur containern.
 
 Genom deploy.resources.reservations i docker-compose.yml skickas ditt Nvidia-kort rakt in i containern. Inne i containern (och i Jupyter) kommer torch.cuda.is_available() att returnera True, redo för tyngre modeller.
