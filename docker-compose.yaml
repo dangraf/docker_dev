@@ -1,0 +1,24 @@
+services:
+  dev_container:
+    build: .
+    container_name: safe_dev_env
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    # Hämtar nätverksläge från .env (bridge = internet på, none = isolerad)
+    network_mode: ${CONTAINER_NETWORK_MODE}
+    volumes:
+      # Mappa upp din lokala kodmapp till containern
+      - ./project_code:/workspace
+      # Mappa din lokala SSH-nyckel (Skrivskyddad :ro för säkerhet)
+      - ~/.ssh/id_rsa:/root/.ssh/id_rsa:ro
+      # Valfritt: mappa kända värdar så du slipper "unknown host"-frågor
+      - ~/.ssh/known_hosts:/root/.ssh/known_hosts:ro
+    ports:
+      - "8888:8888"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

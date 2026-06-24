@@ -1,0 +1,27 @@
+{
+    "name": "Safe Dev Environment",
+    // Berätta för VS Code att vi använder docker-compose
+    "dockerComposeFile": "../docker-compose.yaml",
+    // Namnet på servicen i docker-compose.yml
+    "service": "dev_container",
+    // Katalogen inuti containern som VS Code ska öppna
+    "workspaceFolder": "/workspace",
+    
+    // Inställningar och tillägg som ska installeras INUTI containern
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",        // Python-stöd (IntelliSense)
+                "ms-toolsai.jupyter",      // Köra Notebooks direkt i VS Code
+                "ms-python.vscode-pylance" // Snabbare typ-hantering för Python
+            ],
+            "settings": {
+                // Berätta för VS Code var din conda-miljö finns
+                "python.defaultInterpreterPath": "/opt/conda/envs/dev_env/bin/python"
+            }
+        }
+    },
+    
+    // Körs som root för att matcha din Dockerfile
+    "remoteUser": "root"
+}
